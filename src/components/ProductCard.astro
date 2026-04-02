@@ -7,8 +7,9 @@ interface Props {
   image: string;
   olfactoryFamily: string;
   collection: string;
+  priority?: boolean;
 }
-const { name, slug, tagline, price, image, olfactoryFamily, collection } = Astro.props;
+const { name, slug, tagline, price, image, olfactoryFamily, collection, priority = false } = Astro.props;
 
 const familyLabels: Record<string, string> = {
   woody: 'Woody',
@@ -24,7 +25,8 @@ const familyLabels: Record<string, string> = {
     <img
       src={image}
       alt={name}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
     />
     <!-- Hover overlay -->

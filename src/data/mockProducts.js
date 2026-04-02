@@ -13,9 +13,9 @@ export const mockProducts = [
     sizes: [30, 50, 100],
     concentration: 'extrait',
     olfactoryFamily: 'oriental',
-    image: 'https://images.unsplash.com/photo-1594938298603-c8148c4b4f3e?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=800&q=80',
     images: [
-      'https://images.unsplash.com/photo-1594938298603-c8148c4b4f3e?w=1200&q=80',
+      'https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1200&q=80',
       'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1200&q=80',
     ],
     topNotes: ['Pink Pepper', 'Cardamom', 'Bergamot'],
