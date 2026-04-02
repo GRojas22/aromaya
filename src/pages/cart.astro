@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="The Selection — AroMaya"
+  description="Review your fragrance selection and complete your order."
+>
+
+  <div class="pt-32 pb-24 px-6 md:px-10 max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-14 reveal">
+      <p class="section-label mb-4">Your Curation</p>
+      <h1 class="font-display text-6xl md:text-7xl italic text-ivory">The Selection</h1>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+
+      <!-- ─── LEFT: CART ITEMS + FORM ──────────────────────────────── -->
+      <div class="flex-1 flex flex-col gap-8">
+
+        <!-- Cart Items -->
+        <div id="cart-items" class="flex flex-col gap-6">
+          <!-- JS renders items here -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="cart-empty" class="hidden py-20 text-center border border-subtle">
+          <p class="font-display text-3xl italic text-ivory/30 mb-3">Your selection is empty</p>
+          <p class="text-sm text-muted mb-8">Explore the collection to find your fragrance.</p>
+          <a href="/collections" class="border border-accent text-accent hover:bg-accent hover:text-noir px-8 py-3 section-label transition-all">
+            Explore Collection
+          </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-subtle pt-10" id="form-section">
+
+          <!-- Shipping Method -->
+          <h3 class="section-label mb-6">Delivery Method</h3>
+          <div class="flex flex-col gap-4 mb-10">
+            {[
+              { id: 'online', label: 'Online Order', desc: 'Delivered in 3–7 business days', price: 18 },
+              { id: 'pickup', label: 'Pickup Only', desc: 'Collect at our Paris atelier', price: 0 },
+            ].map(method => (
+              <label class="flex items-start gap-4 border border-subtle hover:border-accent/40 p-5 cursor-pointer transition-colors group">
+                <input
+                  type="radio"
+                  name="shipping-method"
+                  value={method.id}
+                  class="shipping-method mt-1 appearance-none w-4 h-4 rounded-full border border-subtle checked:border-accent checked:bg-accent cursor-pointer transition-all flex-shrink-0"
+                  checked={method.id === 'online'}
+                />
+                <div class="flex-1">
+                  <div class="flex justify-between items-start">
+                    <p class="text-sm font-medium text-ivory group-hover:text-accent transition-colors">{method.label}</p>
+                    <span class="text-sm text-accent">{method.price === 0 ? 'Free' : `$${method.price}`}</span>
+                  </div>
+                  <p class="text-xs text-muted mt-1">{method.desc}</p>
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <!-- Shipping Info -->
+          <h3 class="section-label mb-6">Shipping Artifacts</h3>
+          <form id="order-form" class="flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-2">
+                <label class="text-xs text-muted tracking-widest uppercase">First Name</label>
+                <input type="text" name="firstName" required placeholder="Isabelle"
+                  class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-xs text-muted tracking-widest uppercase">Last Name</label>
+                <input type="text" name="lastName" required placeholder="Moreau"
+                  class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-xs text-muted tracking-widest uppercase">Email Address</label>
+              <input type="email" name="email" required placeholder="isabelle@example.com"
+                class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-xs text-muted tracking-widest uppercase">Street Address</label>
+              <input type="text" name="address" required placeholder="12 Rue de la Paix, 75001 Paris"
+                class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+            </div>
+            <div class="grid grid-cols-2 gap-5">
+              <div class="flex flex-col gap-2">
+                <label class="text-xs text-muted tracking-widest uppercase">City</label>
+                <input type="text" name="city" required placeholder="Paris"
+                  class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-xs text-muted tracking-widest uppercase">Postal Code</label>
+                <input type="text" name="postal" required placeholder="75001"
+                  class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-xs text-muted tracking-widest uppercase">Country</label>
+              <input type="text" name="country" required placeholder="France"
+                class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+            </div>
+
+            <!-- Payment (visual only) -->
+            <div class="border-t border-subtle pt-8 mt-3">
+              <h3 class="section-label mb-6">Financial Exchange</h3>
+              <p class="text-xs text-muted mb-5">
+                This order does not process real payments. Your request will be confirmed via email.
+              </p>
+              <div class="flex flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                  <label class="text-xs text-muted tracking-widest uppercase">Cardholder Name</label>
+                  <input type="text" name="cardName" placeholder="Isabelle Moreau"
+                    class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <label class="text-xs text-muted tracking-widest uppercase">Card Number</label>
+                  <input type="text" name="cardNumber" placeholder="•••• •••• •••• ••••" maxlength="19"
+                    class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm font-mono focus:outline-none focus:border-accent transition-colors" />
+                </div>
+                <div class="grid grid-cols-2 gap-5">
+                  <div class="flex flex-col gap-2">
+                    <label class="text-xs text-muted tracking-widest uppercase">Expiry</label>
+                    <input type="text" name="expiry" placeholder="MM / YY" maxlength="7"
+                      class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <label class="text-xs text-muted tracking-widest uppercase">CVV</label>
+                    <input type="text" name="cvv" placeholder="•••" maxlength="4"
+                      class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="flex flex-col gap-2">
+              <label class="text-xs text-muted tracking-widest uppercase">Order Notes (optional)</label>
+              <textarea name="notes" rows={3} placeholder="Gift wrapping requests, special instructions..."
+                class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- ─── RIGHT: ORDER SUMMARY ────────────────────────────────── -->
+      <div class="lg:w-96 flex-shrink-0 sticky top-28">
+        <div class="bg-surface-alt border border-subtle p-8 flex flex-col gap-6">
+          <h3 class="section-label">Order Summary</h3>
+
+          <!-- Line items summary -->
+          <div id="summary-items" class="flex flex-col gap-3 border-b border-subtle pb-6">
+            <!-- JS renders -->
+          </div>
+
+          <!-- Totals -->
+          <div class="flex flex-col gap-3 text-sm">
+            <div class="flex justify-between text-muted">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="flex justify-between text-muted">
+              <span>Shipping</span>
+              <span id="summary-shipping">$18.00</span>
+            </div>
+            <div class="flex justify-between text-muted">
+              <span>Tax (8%)</span>
+              <span id="summary-tax">$0.00</span>
+            </div>
+            <div class="flex justify-between items-baseline border-t border-subtle pt-4 mt-1">
+              <span class="section-label text-ivory">Total</span>
+              <span id="summary-total" class="font-display text-4xl italic text-ivory">$0.00</span>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <button
+            id="confirm-purchase"
+            class="w-full bg-accent text-noir section-label py-5 hover:bg-accent-light transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Confirm Purchase
+          </button>
+          <p class="text-xs text-muted text-center leading-relaxed">
+            By confirming, you submit a purchase request. Our atelier will contact you within 24 hours.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SUCCESS OVERLAY ───────────────────────────────────────── -->
+    <div
+      id="order-success"
+      class="hidden fixed inset-0 z-[100] bg-noir/95 flex items-center justify-center px-6"
+    >
+      <div class="max-w-md text-center flex flex-col items-center gap-7">
+        <div class="w-16 h-16 border border-accent flex items-center justify-center">
+          <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <div>
+          <p class="section-label text-accent mb-3">Order Received</p>
+          <h2 class="font-display text-5xl italic text-ivory mb-4">Thank You</h2>
+          <p class="text-ivory/60 leading-relaxed text-sm">
+            Your selection has been received. A member of our atelier will contact you within 24 hours
+            to confirm the details and arrange fulfilment.
+          </p>
+        </div>
+        <a href="/" class="border border-accent text-accent hover:bg-accent hover:text-noir px-10 py-4 section-label transition-all">
+          Return Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+</BaseLayout>
+
+<script>
+  type CartItem = { id: string; name: string; size: number; qty: number; price: number; image: string };
+
+  let shippingCost = 18;
+
+  function getCart(): CartItem[] {
+    return JSON.parse(localStorage.getItem('aromaya-cart') ?? '[]');
+  }
+
+  function saveCart(cart: CartItem[]) {
+    localStorage.setItem('aromaya-cart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('cart-updated'));
+  }
+
+  // ─── Render cart items ──────────────────────────────────────────
+  function renderCart() {
+    const cart      = getCart();
+    const itemsEl   = document.getElementById('cart-items');
+    const emptyEl   = document.getElementById('cart-empty');
+    const formEl    = document.getElementById('form-section');
+    const summaryEl = document.getElementById('summary-items');
+
+    if (!itemsEl || !emptyEl || !summaryEl) return;
+
+    const isEmpty = cart.length === 0;
+    emptyEl.classList.toggle('hidden', !isEmpty);
+    formEl?.classList.toggle('hidden', isEmpty);
+
+    // Cart items
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="cart-row flex gap-5 border border-subtle p-5 items-start" data-id="${item.id}">
+        <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover flex-shrink-0 bg-surface-alt" />
+        <div class="flex-1 flex flex-col gap-2">
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="font-display text-xl italic text-ivory">${item.name}</h3>
+              <p class="text-xs text-muted mt-0.5">${item.size}ml</p>
+            </div>
+            <button class="remove-item text-muted hover:text-ivory transition-colors" data-id="${item.id}" aria-label="Remove">
+              <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <div class="flex items-center border border-subtle">
+              <button class="qty-minus w-9 h-9 flex items-center justify-center text-muted hover:text-ivory transition-colors" data-id="${item.id}">−</button>
+              <span class="qty-display w-9 h-9 flex items-center justify-center text-ivory text-sm">${item.qty}</span>
+              <button class="qty-plus w-9 h-9 flex items-center justify-center text-muted hover:text-ivory transition-colors" data-id="${item.id}">+</button>
+            </div>
+            <span class="text-accent text-sm font-medium">$${(item.price * item.qty).toFixed(2)}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Summary items
+    summaryEl.innerHTML = cart.map(item => `
+      <div class="flex justify-between text-sm">
+        <span class="text-ivory/70">${item.name} <span class="text-muted">(${item.size}ml × ${item.qty})</span></span>
+        <span class="text-ivory">$${(item.price * item.qty).toFixed(2)}</span>
+      </div>
+    `).join('') || '<p class="text-sm text-muted">No items yet</p>';
+
+    // Totals
+    const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const tax      = subtotal * 0.08;
+    const total    = subtotal + shippingCost + tax;
+
+    document.getElementById('summary-subtotal')!.textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('summary-tax')!.textContent      = `$${tax.toFixed(2)}`;
+    document.getElementById('summary-total')!.textContent    = `$${total.toFixed(2)}`;
+
+    const btn = document.getElementById('confirm-purchase') as HTMLButtonElement;
+    if (btn) btn.disabled = isEmpty;
+
+    // Attach qty/remove listeners
+    document.querySelectorAll('.qty-minus').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id   = (btn as HTMLElement).dataset.id!;
+        const cart = getCart();
+        const item = cart.find(i => i.id === id);
+        if (item && item.qty > 1) { item.qty--; saveCart(cart); renderCart(); }
+        else if (item) { saveCart(cart.filter(i => i.id !== id)); renderCart(); }
+      });
+    });
+    document.querySelectorAll('.qty-plus').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id   = (btn as HTMLElement).dataset.id!;
+        const cart = getCart();
+        const item = cart.find(i => i.id === id);
+        if (item) { item.qty++; saveCart(cart); renderCart(); }
+      });
+    });
+    document.querySelectorAll('.remove-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = (btn as HTMLElement).dataset.id!;
+        saveCart(getCart().filter(i => i.id !== id));
+        renderCart();
+      });
+    });
+  }
+
+  // ─── Shipping method change ─────────────────────────────────────
+  document.querySelectorAll('.shipping-method').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      shippingCost = (e.target as HTMLInputElement).value === 'pickup' ? 0 : 18;
+      document.getElementById('summary-shipping')!.textContent =
+        shippingCost === 0 ? 'Free' : `$${shippingCost.toFixed(2)}`;
+      renderCart();
+    });
+  });
+
+  // ─── Confirm purchase ───────────────────────────────────────────
+  document.getElementById('confirm-purchase')?.addEventListener('click', () => {
+    const form = document.getElementById('order-form') as HTMLFormElement;
+    if (!form) return;
+
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (getCart().length === 0) return;
+
+    // Clear cart & show success
+    localStorage.removeItem('aromaya-cart');
+    window.dispatchEvent(new Event('cart-updated'));
+    document.getElementById('order-success')?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  });
+
+  // ─── Init ───────────────────────────────────────────────────────
+  renderCart();
+  window.addEventListener('cart-updated', renderCart);
+</script>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  name: string;
+  slug: string;
+  tagline: string;
+  price: number;
+  image: string;
+  olfactoryFamily: string;
+  collection: string;
+}
+const { name, slug, tagline, price, image, olfactoryFamily, collection } = Astro.props;
+
+const familyLabels: Record<string, string> = {
+  woody: 'Woody',
+  floral: 'Floral',
+  citrus: 'Citrus',
+  oriental: 'Oriental',
+};
+---
+
+<article class="group flex flex-col">
+  <!-- Image -->
+  <a href={`/collections/${slug}`} class="block overflow-hidden aspect-[3/4] bg-surface-alt mb-5 relative">
+    <img
+      src={image}
+      alt={name}
+      loading="lazy"
+      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+    <!-- Hover overlay -->
+    <div class="absolute inset-0 bg-noir/40 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+      <span class="section-label text-accent">View Fragrance →</span>
+    </div>
+  </a>
+
+  <!-- Info -->
+  <div class="flex flex-col gap-1 flex-1">
+    <div class="flex items-center justify-between">
+      <span class="section-label text-muted">{familyLabels[olfactoryFamily] ?? olfactoryFamily}</span>
+      <span class="font-body text-sm text-muted">${price}</span>
+    </div>
+    <h3 class="font-display text-2xl italic text-ivory mt-1">{name}</h3>
+    <p class="text-sm text-muted leading-relaxed line-clamp-2">{tagline}</p>
+  </div>
+</article>

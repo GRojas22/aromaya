@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getFeaturedProducts } from '../data/mockProducts.js';
+
+const featured = getFeaturedProducts();
+
+const testimonials = [
+  {
+    quote: "Encens Noir stopped me mid-sentence. I've never been so arrested by a scent in my life.",
+    author: 'Isabelle M.',
+    location: 'Paris',
+  },
+  {
+    quote: "Forêt Silencieuse is the only perfume I've worn that makes strangers turn around.",
+    author: 'James W.',
+    location: 'London',
+  },
+  {
+    quote: 'The craftsmanship is extraordinary. Lumière Ambrée feels like a second skin.',
+    author: 'Valentina C.',
+    location: 'Milan',
+  },
+];
+
+const philosophyPillars = [
+  { label: 'Origin', text: 'Every ingredient is traced to source. No shortcuts, no synthetics unless irreplaceable.' },
+  { label: 'Craft',  text: 'Blended by hand in micro-batches. Time is the only instrument we cannot rush.' },
+  { label: 'Longevity', text: 'Our extraits are formulated to evolve — still present eight hours later, different and deeper.' },
+];
+---
+
+<BaseLayout
+  title="AroMaya — Luxury Perfumery"
+  description="Handcrafted luxury fragrances. Each bottle is a manuscript written in smoke, petals, and time."
+>
+
+  <!-- ─── HERO ──────────────────────────────────────────────────────── -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=1800&q=80"
+        alt="AroMaya hero"
+        class="w-full h-full object-cover opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-noir/60 via-noir/30 to-noir"></div>
+    </div>
+
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <p class="section-label mb-8 animate-fade-in" style="animation-delay:0.2s">
+        Maison de Parfum
+      </p>
+      <h1 class="font-display text-7xl md:text-9xl italic text-ivory leading-[1.02] mb-8 animate-fade-in" style="animation-delay:0.5s">
+        AroMaya
+      </h1>
+      <span class="divider-gold mb-8 block animate-fade-in" style="animation-delay:0.8s"></span>
+      <p class="font-body font-light text-lg md:text-xl text-ivory/60 max-w-lg mx-auto mb-14 animate-fade-in" style="animation-delay:1s">
+        Each fragrance is a manuscript — written in smoke, petals, and time.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style="animation-delay:1.2s">
+        <a
+          href="/collections"
+          class="inline-block border border-accent text-accent hover:bg-accent hover:text-noir px-12 py-4 section-label transition-all duration-300"
+        >
+          Explore Collections
+        </a>
+        <a
+          href="#about"
+          class="inline-block border border-ivory/20 text-ivory/50 hover:border-ivory/50 hover:text-ivory/80 px-12 py-4 section-label transition-all duration-300"
+        >
+          Our Philosophy
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in" style="animation-delay:1.8s">
+      <span class="section-label text-ivory/30">Scroll</span>
+      <div class="w-px h-12 bg-accent/40 animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURED FRAGRANCES ──────────────────────────────────────── -->
+  <section class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16 reveal">
+      <div>
+        <p class="section-label mb-3">Featured</p>
+        <h2 class="font-display text-5xl md:text-6xl italic text-ivory">Signature Fragrances</h2>
+      </div>
+      <a href="/collections" class="section-label text-accent hover:text-ivory link-underline transition-colors self-start md:self-auto">
+        View All Collections →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      {featured.map((product, i) => (
+        <div class="reveal" style={`animation-delay:${i * 0.15}s`}>
+          <ProductCard
+            name={product.name}
+            slug={product.slug.current}
+            tagline={product.tagline}
+            price={product.price}
+            image={product.image}
+            olfactoryFamily={product.olfactoryFamily}
+            collection={product.collection}
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE BAND ─────────────────────────────────────────────── -->
+  <div class="border-y border-subtle py-5 overflow-hidden bg-surface">
+    <div class="marquee-track flex gap-16 whitespace-nowrap" aria-hidden="true">
+      {Array(8).fill(['Extrait de Parfum', 'Rare Ingredients', 'Handcrafted', 'Small Batch', 'Luxury Niche', 'Since 2020']).flat().map(item => (
+        <span class="section-label text-muted flex-shrink-0">
+          {item} <span class="text-accent mx-4">✦</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- ─── PHILOSOPHY ───────────────────────────────────────────────── -->
+  <section id="about" class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+      <div class="reveal order-2 lg:order-1">
+        <div class="relative aspect-[4/5] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?w=900&q=80"
+            alt="Perfumer at work"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute bottom-8 right-8 bg-noir/90 border border-subtle p-6">
+            <p class="font-display text-4xl italic text-accent">20+</p>
+            <p class="section-label text-muted mt-1">Rare Ingredients</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 flex flex-col gap-10">
+        <div class="reveal">
+          <p class="section-label mb-4">Our Philosophy</p>
+          <h2 class="font-display text-5xl md:text-6xl italic text-ivory leading-tight">
+            Fragrance as<br />
+            <em class="text-accent">a form of art</em>
+          </h2>
+        </div>
+        <p class="text-ivory/55 leading-relaxed reveal">
+          We believe a perfume is not merely worn — it is inhabited. Each AroMaya creation begins
+          as a question about memory, place, or feeling, then evolves over months of obsessive
+          refinement until the answer is finally coherent.
+        </p>
+        <div class="flex flex-col gap-8">
+          {philosophyPillars.map((pillar, i) => (
+            <div class="reveal border-l-2 border-accent/40 pl-6" style={`animation-delay:${i*0.1}s`}>
+              <p class="section-label text-accent mb-2">{pillar.label}</p>
+              <p class="text-sm text-ivory/55 leading-relaxed">{pillar.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OLFACTORY FAMILIES ───────────────────────────────────────── -->
+  <section class="py-24 bg-surface">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="text-center mb-16 reveal">
+        <p class="section-label mb-4">Navigate by Feeling</p>
+        <h2 class="font-display text-5xl italic text-ivory">Olfactory Families</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
+        {[
+          { family: 'woody',    label: 'Woody',    desc: 'Cedarwood · Oud\nSandalwood', img: 'https://images.unsplash.com/photo-1611171722148-4e1a15b15b85?w=600&q=80' },
+          { family: 'floral',   label: 'Floral',   desc: 'Rose · Jasmine\nIris', img: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600&q=80' },
+          { family: 'citrus',   label: 'Citrus',   desc: 'Bergamot · Neroli\nMandarin', img: 'https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=600&q=80' },
+          { family: 'oriental', label: 'Oriental', desc: 'Amber · Incense\nSpices', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80' },
+        ].map((fam, i) => (
+          <a
+            href={`/collections?family=${fam.family}`}
+            class="relative group overflow-hidden aspect-square bg-surface-alt reveal"
+            style={`animation-delay:${i*0.1}s`}
+          >
+            <img src={fam.img} alt={fam.label} class="w-full h-full object-cover opacity-25 group-hover:opacity-45 transition-opacity duration-500 group-hover:scale-105 transition-transform duration-700" />
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+              <h3 class="font-display text-3xl md:text-4xl italic text-ivory mb-3">{fam.label}</h3>
+              <span class="divider-gold mb-3"></span>
+              <p class="section-label text-muted whitespace-pre-line text-center">{fam.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─────────────────────────────────────────────── -->
+  <section class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-4">Worn & Remembered</p>
+      <h2 class="font-display text-5xl italic text-ivory">Reflections</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map((t, i) => (
+        <blockquote class="border border-subtle p-10 flex flex-col gap-6 reveal hover:border-accent/30 transition-colors duration-300" style={`animation-delay:${i*0.15}s`}>
+          <span class="font-display text-6xl text-accent leading-none">&ldquo;</span>
+          <p class="font-display text-xl italic text-ivory/80 leading-relaxed -mt-4">
+            {t.quote}
+          </p>
+          <footer class="mt-auto pt-6 border-t border-subtle">
+            <p class="section-label text-ivory">{t.author}</p>
+            <p class="text-xs text-muted mt-1 tracking-widest uppercase">{t.location}</p>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─── NEWSLETTER ───────────────────────────────────────────────── -->
+  <section id="contact" class="py-24 bg-surface border-t border-subtle">
+    <div class="max-w-2xl mx-auto px-6 text-center reveal">
+      <p class="section-label mb-4">Stay Connected</p>
+      <h2 class="font-display text-5xl italic text-ivory mb-6">Receive the Intimate</h2>
+      <p class="text-ivory/45 mb-10 leading-relaxed">
+        Early access to new releases, the story behind each fragrance,<br />
+        and invitations to private events.
+      </p>
+      <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="your@email.com"
+          class="flex-1 bg-transparent border border-subtle text-ivory placeholder-muted px-5 py-4 text-sm focus:outline-none focus:border-accent transition-colors"
+        />
+        <button
+          type="submit"
+          class="border border-accent text-accent hover:bg-accent hover:text-noir px-8 py-4 section-label transition-all duration-300 whitespace-nowrap"
+        >
+          Subscribe
+        </button>
+      </form>
+      <p id="newsletter-success" class="text-accent section-label mt-6 hidden">
+        Thank you — you will hear from us soon.
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>
+
+<script>
+  document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    (e.target as HTMLFormElement).classList.add('hidden');
+    document.getElementById('newsletter-success')?.classList.remove('hidden');
+  });
+</script>

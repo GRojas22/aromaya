@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllProducts } from '../../data/mockProducts.js';
+
+const allProducts = getAllProducts();
+
+const concentrationLabels = {
+  extrait: 'Extrait de Parfum',
+  edp: 'Eau de Parfum',
+  'pure-oil': 'Pure Oil',
+  'cologne-intense': 'Cologne Intense',
+};
+
+const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Cedar', 'Bergamot', 'Amber', 'Pepper'];
+---
+
+<BaseLayout
+  title="The Collection — AroMaya"
+  description="Explore the full AroMaya fragrance collection. Filter by olfactory family, notes, and price."
+>
+
+  <!-- ─── PAGE HEADER ──────────────────────────────────────────────── -->
+  <div class="pt-36 pb-16 px-6 md:px-10 max-w-7xl mx-auto text-center">
+    <p class="section-label mb-4">AroMaya Perfumes</p>
+    <h1 class="font-display text-6xl md:text-8xl italic text-ivory mb-4">The Collection</h1>
+    <span class="divider-gold"></span>
+  </div>
+
+  <!-- ─── LAYOUT: SIDEBAR + GRID ──────────────────────────────────── -->
+  <div class="max-w-7xl mx-auto px-6 md:px-10 pb-28 flex flex-col lg:flex-row gap-12">
+
+    <!-- SIDEBAR FILTERS -->
+    <aside class="lg:w-64 flex-shrink-0">
+      <div class="sticky top-28 flex flex-col gap-10">
+
+        <!-- Olfactory Family -->
+        <div>
+          <h3 class="section-label mb-5">Olfactory Family</h3>
+          <div class="flex flex-col gap-3">
+            {['all', 'woody', 'floral', 'citrus', 'oriental'].map(fam => (
+              <label class="flex items-center gap-3 cursor-pointer group">
+                <input
+                  type="radio"
+                  name="family"
+                  value={fam}
+                  checked={fam === 'all'}
+                  class="filter-family appearance-none w-4 h-4 border border-subtle rounded-full checked:border-accent checked:bg-accent cursor-pointer transition-all"
+                />
+                <span class="text-sm text-muted group-hover:text-ivory transition-colors capitalize">
+                  {fam === 'all' ? 'All Families' : fam}
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <!-- Notes Tags -->
+        <div>
+          <h3 class="section-label mb-5">Notes</h3>
+          <div class="flex flex-wrap gap-2">
+            {notesTags.map(note => (
+              <button
+                data-note={note.toLowerCase()}
+                class="filter-note border border-subtle text-muted text-xs px-3 py-1.5 hover:border-accent hover:text-accent transition-all duration-200"
+              >
+                {note}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Price Range -->
+        <div>
+          <h3 class="section-label mb-5">Price Range</h3>
+          <div class="flex flex-col gap-4">
+            <div class="relative h-1 bg-surface-alt rounded-full">
+              <div id="price-range-track" class="absolute h-full bg-accent rounded-full" style="left:0%;width:100%"></div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex-1">
+                <label class="text-xs text-muted mb-1 block">Min</label>
+                <input
+                  id="price-min"
+                  type="number"
+                  value="0"
+                  min="0"
+                  max="500"
+                  class="w-full bg-transparent border border-subtle text-ivory text-sm px-3 py-2 focus:outline-none focus:border-accent transition-colors"
+                />
+              </div>
+              <span class="text-muted mt-5">—</span>
+              <div class="flex-1">
+                <label class="text-xs text-muted mb-1 block">Max</label>
+                <input
+                  id="price-max"
+                  type="number"
+                  value="500"
+                  min="0"
+                  max="500"
+                  class="w-full bg-transparent border border-subtle text-ivory text-sm px-3 py-2 focus:outline-none focus:border-accent transition-colors"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reset -->
+        <button
+          id="reset-filters"
+          class="section-label text-muted hover:text-ivory border border-subtle hover:border-ivory/30 py-3 transition-all"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </aside>
+
+    <!-- PRODUCT GRID -->
+    <div class="flex-1">
+      <!-- Sort bar -->
+      <div class="flex items-center justify-between mb-10 pb-5 border-b border-subtle">
+        <p class="text-sm text-muted">
+          Showing <span id="product-count" class="text-ivory">{allProducts.length}</span> fragrances
+        </p>
+        <select
+          id="sort-select"
+          class="bg-transparent border border-subtle text-muted text-xs px-4 py-2 focus:outline-none focus:border-accent cursor-pointer"
+        >
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+      </div>
+
+      <!-- Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+        {allProducts.map((product) => (
+          <article
+            class="product-card group flex flex-col reveal"
+            data-family={product.olfactoryFamily}
+            data-price={product.price}
+            data-name={product.name}
+            data-notes={[...product.topNotes, ...product.heartNotes, ...product.baseNotes].join(',').toLowerCase()}
+          >
+            <!-- Image -->
+            <a href={`/collections/${product.slug.current}`} class="block overflow-hidden aspect-[3/4] bg-surface-alt mb-5 relative">
+              <img
+                src={product.image}
+                alt={product.name}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <!-- Concentration badge -->
+              <span class="absolute top-4 left-4 bg-noir/80 border border-subtle text-xs section-label px-3 py-1.5">
+                {concentrationLabels[product.concentration] ?? product.concentration}
+              </span>
+              <!-- Hover overlay -->
+              <div class="absolute inset-0 bg-noir/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center">
+                <span class="border border-accent text-accent section-label px-6 py-3 text-xs">
+                  View Fragrance
+                </span>
+              </div>
+            </a>
+
+            <!-- Info -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="section-label text-muted capitalize">{product.olfactoryFamily}</span>
+                <h2 class="font-display text-2xl italic text-ivory">{product.name}</h2>
+                <p class="text-xs text-muted line-clamp-1">{product.tagline}</p>
+              </div>
+              <div class="flex-shrink-0 text-right">
+                <span class="inline-block bg-accent/10 border border-accent/30 text-accent text-sm font-medium px-3 py-1">
+                  ${product.price}
+                </span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden text-center py-24">
+        <p class="font-display text-3xl italic text-ivory/40 mb-3">No fragrances found</p>
+        <p class="text-sm text-muted">Try adjusting your filters</p>
+      </div>
+
+      <!-- Discover More -->
+      <div class="text-center mt-16">
+        <a
+          href="#"
+          class="inline-block border border-accent text-accent hover:bg-accent hover:text-noir px-12 py-4 section-label transition-all duration-300"
+        >
+          Discover More
+        </a>
+      </div>
+    </div>
+  </div>
+
+</BaseLayout>
+
+<script>
+  const cards      = document.querySelectorAll<HTMLElement>('.product-card');
+  const countEl    = document.getElementById('product-count');
+  const emptyState = document.getElementById('empty-state');
+  const grid       = document.getElementById('products-grid');
+
+  let activeFamily = 'all';
+  let activeNotes: string[] = [];
+  let minPrice = 0;
+  let maxPrice = 500;
+
+  // ─── Filter helpers ────────────────────────────────────────────────
+  function applyFilters() {
+    let visible = 0;
+    cards.forEach(card => {
+      const family  = card.dataset.family ?? '';
+      const price   = parseInt(card.dataset.price ?? '0', 10);
+      const notes   = card.dataset.notes ?? '';
+
+      const matchFamily = activeFamily === 'all' || family === activeFamily;
+      const matchPrice  = price >= minPrice && price <= maxPrice;
+      const matchNotes  = activeNotes.length === 0 || activeNotes.every(n => notes.includes(n));
+
+      if (matchFamily && matchPrice && matchNotes) {
+        card.classList.remove('hidden');
+        visible++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    if (countEl) countEl.textContent = String(visible);
+    if (emptyState) emptyState.classList.toggle('hidden', visible > 0);
+    if (grid) grid.classList.toggle('hidden', visible === 0);
+  }
+
+  // ─── Olfactory family radios ────────────────────────────────────
+  document.querySelectorAll('.filter-family').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      activeFamily = (e.target as HTMLInputElement).value;
+      applyFilters();
+    });
+  });
+
+  // ─── Notes tags ─────────────────────────────────────────────────
+  document.querySelectorAll('.filter-note').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const note = (btn as HTMLElement).dataset.note ?? '';
+      const idx  = activeNotes.indexOf(note);
+      if (idx === -1) {
+        activeNotes.push(note);
+        btn.classList.add('border-accent', 'text-accent');
+        btn.classList.remove('border-subtle', 'text-muted');
+      } else {
+        activeNotes.splice(idx, 1);
+        btn.classList.remove('border-accent', 'text-accent');
+        btn.classList.add('border-subtle', 'text-muted');
+      }
+      applyFilters();
+    });
+  });
+
+  // ─── Price inputs ────────────────────────────────────────────────
+  document.getElementById('price-min')?.addEventListener('input', (e) => {
+    minPrice = parseInt((e.target as HTMLInputElement).value || '0', 10);
+    applyFilters();
+  });
+  document.getElementById('price-max')?.addEventListener('input', (e) => {
+    maxPrice = parseInt((e.target as HTMLInputElement).value || '500', 10);
+    applyFilters();
+  });
+
+  // ─── Reset ──────────────────────────────────────────────────────
+  document.getElementById('reset-filters')?.addEventListener('click', () => {
+    activeFamily = 'all';
+    activeNotes  = [];
+    minPrice     = 0;
+    maxPrice     = 500;
+
+    (document.querySelector('.filter-family[value="all"]') as HTMLInputElement).checked = true;
+    document.querySelectorAll('.filter-note').forEach(btn => {
+      btn.classList.remove('border-accent', 'text-accent');
+      btn.classList.add('border-subtle', 'text-muted');
+    });
+    (document.getElementById('price-min') as HTMLInputElement).value = '0';
+    (document.getElementById('price-max') as HTMLInputElement).value = '500';
+    applyFilters();
+  });
+
+  // ─── Sort ────────────────────────────────────────────────────────
+  document.getElementById('sort-select')?.addEventListener('change', (e) => {
+    const val = (e.target as HTMLSelectElement).value;
+    const sorted = [...cards].sort((a, b) => {
+      if (val === 'price-asc')  return parseInt(a.dataset.price ?? '0') - parseInt(b.dataset.price ?? '0');
+      if (val === 'price-desc') return parseInt(b.dataset.price ?? '0') - parseInt(a.dataset.price ?? '0');
+      if (val === 'name-asc')   return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+      return 0;
+    });
+    if (grid) sorted.forEach(c => grid.appendChild(c));
+  });
+
+  // ─── URL params on load ──────────────────────────────────────────
+  const params = new URLSearchParams(window.location.search);
+  const familyParam = params.get('family');
+  if (familyParam) {
+    const radio = document.querySelector<HTMLInputElement>(`.filter-family[value="${familyParam}"]`);
+    if (radio) { radio.checked = true; activeFamily = familyParam; applyFilters(); }
+  }
+</script>
