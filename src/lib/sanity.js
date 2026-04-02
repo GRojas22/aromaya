@@ -1,14 +1,21 @@
 import { createClient } from '@sanity/client';
 
-const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'qndudaz1';
-const dataset   = import.meta.env.PUBLIC_SANITY_DATASET   || 'production';
+const projectId = (import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'qndudaz1').trim().replace(/[^a-z0-9-]/g, '') || 'qndudaz1';
+const dataset   = (import.meta.env.PUBLIC_SANITY_DATASET   || 'production').trim() || 'production';
 
-export const sanityClient = createClient({
-  projectId,
-  dataset,
-  apiVersion: '2024-01-01',
-  useCdn: true,
-});
+let _client;
+try {
+  _client = createClient({
+    projectId,
+    dataset,
+    apiVersion: '2024-01-01',
+    useCdn: true,
+  });
+} catch {
+  _client = { fetch: () => Promise.resolve(null) };
+}
+
+export const sanityClient = _client;
 
 // ─── Queries ─────────────────────────────────────────────────────────────────
 
