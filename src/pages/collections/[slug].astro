@@ -1,14 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sanityClient, ALL_PRODUCTS_QUERY, PRODUCT_BY_SLUG_QUERY } from '../../lib/sanity.js';
 import { getAllProducts, getProductBySlug } from '../../data/mockProducts.js';
 
 export async function getStaticPaths() {
-  const products = getAllProducts();
-  return products.map(p => ({ params: { slug: p.slug.current } }));
+  let products = [];
+  try {
+    const sanityData = await sanityClient.fetch(ALL_PRODUCTS_QUERY);
+    products = sanityData?.length ? sanityData : getAllProducts();
+  } catch {
+    products = getAllProducts();
+  }
+  return products.map(p => ({ params: { slug: p.slug.current ?? p.slug } }));
 }
 
 const { slug } = Astro.params;
-const product = getProductBySlug(slug);
+let product = null;
+try {
+  const sanityData = await sanityClient.fetch(PRODUCT_BY_SLUG_QUERY, { slug });
+  product = sanityData ?? getProductBySlug(slug);
+} catch {
+  product = getProductBySlug(slug);
+}
 
 if (!product) return Astro.redirect('/collections');
 
@@ -34,7 +47,7 @@ const collectionLabel = {
 ---
 
 <BaseLayout
-  title={`${product.name} — AroMaya`}
+  title={`${product.name} — Aromaya`}
   description={product.tagline}
   ogImage={product.image}
 >

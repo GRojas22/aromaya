@@ -1,9 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import { sanityClient, FEATURED_PRODUCTS_QUERY } from '../lib/sanity.js';
 import { getFeaturedProducts } from '../data/mockProducts.js';
 
-const featured = getFeaturedProducts();
+let featured = [];
+try {
+  const sanityData = await sanityClient.fetch(FEATURED_PRODUCTS_QUERY);
+  featured = sanityData?.length ? sanityData : getFeaturedProducts();
+} catch {
+  featured = getFeaturedProducts();
+}
 
 const testimonials = [
   {
@@ -31,7 +38,7 @@ const philosophyPillars = [
 ---
 
 <BaseLayout
-  title="AroMaya — Perfumería de Lujo"
+  title="Aromaya — Perfumería de Lujo"
   description="Fragancias de lujo elaboradas a mano. Cada frasco es un manuscrito escrito en humo, pétalos y tiempo."
 >
 
@@ -40,7 +47,7 @@ const philosophyPillars = [
     <div class="absolute inset-0 z-0">
       <img
         src="https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=1800&q=80"
-        alt="AroMaya hero"
+        alt="Aromaya hero"
         class="w-full h-full object-cover opacity-40"
       />
       <div class="absolute inset-0 bg-gradient-to-b from-noir/60 via-noir/30 to-noir"></div>
@@ -51,7 +58,7 @@ const philosophyPillars = [
         Maison de Parfum
       </p>
       <h1 class="font-display text-7xl md:text-9xl italic text-ivory leading-[1.02] mb-8 animate-fade-in" style="animation-delay:0.5s">
-        AroMaya
+        Aromaya
       </h1>
       <span class="divider-gold mb-8 block animate-fade-in" style="animation-delay:0.8s"></span>
       <p class="font-body font-light text-lg md:text-xl text-ivory/60 max-w-lg mx-auto mb-14 animate-fade-in" style="animation-delay:1s">
@@ -146,7 +153,7 @@ const philosophyPillars = [
           </h2>
         </div>
         <p class="text-ivory/55 leading-relaxed reveal">
-          Creemos que un perfume no se lleva simplemente — se habita. Cada creación AroMaya nace
+          Creemos que un perfume no se lleva simplemente — se habita. Cada creación Aromaya nace
           como una pregunta sobre la memoria, el lugar o el sentimiento, y evoluciona durante meses
           de refinamiento obsesivo hasta que la respuesta finalmente cobra coherencia.
         </p>

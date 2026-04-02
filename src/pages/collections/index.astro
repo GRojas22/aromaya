@@ -1,8 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sanityClient, ALL_PRODUCTS_QUERY } from '../../lib/sanity.js';
 import { getAllProducts } from '../../data/mockProducts.js';
 
-const allProducts = getAllProducts();
+let allProducts = [];
+try {
+  const sanityData = await sanityClient.fetch(ALL_PRODUCTS_QUERY);
+  allProducts = sanityData?.length ? sanityData : getAllProducts();
+} catch {
+  allProducts = getAllProducts();
+}
 
 const concentrationLabels = {
   extrait: 'Extrait de Parfum',
@@ -15,13 +22,13 @@ const notesTags = ['Jazmín', 'Neroli', 'Azafrán', 'Vetiver', 'Oud', 'Rosa', 'C
 ---
 
 <BaseLayout
-  title="La Colección — AroMaya"
-  description="Explora la colección completa de fragancias AroMaya. Filtra por familia olfativa, notas y precio."
+  title="La Colección — Aromaya"
+  description="Explora la colección completa de fragancias Aromaya. Filtra por familia olfativa, notas y precio."
 >
 
   <!-- ─── PAGE HEADER ──────────────────────────────────────────────── -->
   <div class="pt-36 pb-16 px-6 md:px-10 max-w-7xl mx-auto text-center">
-    <p class="section-label mb-4">AroMaya Perfumes</p>
+    <p class="section-label mb-4">Aromaya Perfumes</p>
     <h1 class="font-display text-6xl md:text-8xl italic text-ivory mb-4">La Colección</h1>
     <span class="divider-gold"></span>
   </div>
