@@ -11,18 +11,18 @@ const concentrationLabels = {
   'cologne-intense': 'Cologne Intense',
 };
 
-const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Cedar', 'Bergamot', 'Amber', 'Pepper'];
+const notesTags = ['Jazmín', 'Neroli', 'Azafrán', 'Vetiver', 'Oud', 'Rosa', 'Cedro', 'Bergamota', 'Ámbar', 'Pimienta'];
 ---
 
 <BaseLayout
-  title="The Collection — AroMaya"
-  description="Explore the full AroMaya fragrance collection. Filter by olfactory family, notes, and price."
+  title="La Colección — AroMaya"
+  description="Explora la colección completa de fragancias AroMaya. Filtra por familia olfativa, notas y precio."
 >
 
   <!-- ─── PAGE HEADER ──────────────────────────────────────────────── -->
   <div class="pt-36 pb-16 px-6 md:px-10 max-w-7xl mx-auto text-center">
     <p class="section-label mb-4">AroMaya Perfumes</p>
-    <h1 class="font-display text-6xl md:text-8xl italic text-ivory mb-4">The Collection</h1>
+    <h1 class="font-display text-6xl md:text-8xl italic text-ivory mb-4">La Colección</h1>
     <span class="divider-gold"></span>
   </div>
 
@@ -35,19 +35,25 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
 
         <!-- Olfactory Family -->
         <div>
-          <h3 class="section-label mb-5">Olfactory Family</h3>
+          <h3 class="section-label mb-5">Familia Olfativa</h3>
           <div class="flex flex-col gap-3">
-            {['all', 'woody', 'floral', 'citrus', 'oriental'].map(fam => (
+            {[
+              { value: 'all',      label: 'Todas' },
+              { value: 'woody',    label: 'Amaderado' },
+              { value: 'floral',   label: 'Floral' },
+              { value: 'citrus',   label: 'Cítrico' },
+              { value: 'oriental', label: 'Oriental' },
+            ].map(fam => (
               <label class="flex items-center gap-3 cursor-pointer group">
                 <input
                   type="radio"
                   name="family"
-                  value={fam}
-                  checked={fam === 'all'}
+                  value={fam.value}
+                  checked={fam.value === 'all'}
                   class="filter-family appearance-none w-4 h-4 border border-subtle rounded-full checked:border-accent checked:bg-accent cursor-pointer transition-all"
                 />
-                <span class="text-sm text-muted group-hover:text-ivory transition-colors capitalize">
-                  {fam === 'all' ? 'All Families' : fam}
+                <span class="text-sm text-muted group-hover:text-ivory transition-colors">
+                  {fam.label}
                 </span>
               </label>
             ))}
@@ -56,7 +62,7 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
 
         <!-- Notes Tags -->
         <div>
-          <h3 class="section-label mb-5">Notes</h3>
+          <h3 class="section-label mb-5">Notas</h3>
           <div class="flex flex-wrap gap-2">
             {notesTags.map(note => (
               <button
@@ -71,14 +77,14 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
 
         <!-- Price Range -->
         <div>
-          <h3 class="section-label mb-5">Price Range</h3>
+          <h3 class="section-label mb-5">Rango de Precio</h3>
           <div class="flex flex-col gap-4">
             <div class="relative h-1 bg-surface-alt rounded-full">
               <div id="price-range-track" class="absolute h-full bg-accent rounded-full" style="left:0%;width:100%"></div>
             </div>
             <div class="flex items-center gap-3">
               <div class="flex-1">
-                <label class="text-xs text-muted mb-1 block">Min</label>
+                <label class="text-xs text-muted mb-1 block">Mín</label>
                 <input
                   id="price-min"
                   type="number"
@@ -90,7 +96,7 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
               </div>
               <span class="text-muted mt-5">—</span>
               <div class="flex-1">
-                <label class="text-xs text-muted mb-1 block">Max</label>
+                <label class="text-xs text-muted mb-1 block">Máx</label>
                 <input
                   id="price-max"
                   type="number"
@@ -109,7 +115,7 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
           id="reset-filters"
           class="section-label text-muted hover:text-ivory border border-subtle hover:border-ivory/30 py-3 transition-all"
         >
-          Reset Filters
+          Limpiar Filtros
         </button>
       </div>
     </aside>
@@ -119,16 +125,16 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
       <!-- Sort bar -->
       <div class="flex items-center justify-between mb-10 pb-5 border-b border-subtle">
         <p class="text-sm text-muted">
-          Showing <span id="product-count" class="text-ivory">{allProducts.length}</span> fragrances
+          Mostrando <span id="product-count" class="text-ivory">{allProducts.length}</span> fragancias
         </p>
         <select
           id="sort-select"
           class="bg-transparent border border-subtle text-muted text-xs px-4 py-2 focus:outline-none focus:border-accent cursor-pointer"
         >
-          <option value="default">Sort: Default</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="name-asc">Name: A–Z</option>
+          <option value="default">Orden: Predeterminado</option>
+          <option value="price-asc">Precio: Menor a Mayor</option>
+          <option value="price-desc">Precio: Mayor a Menor</option>
+          <option value="name-asc">Nombre: A–Z</option>
         </select>
       </div>
 
@@ -157,7 +163,7 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
               <!-- Hover overlay -->
               <div class="absolute inset-0 bg-noir/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center">
                 <span class="border border-accent text-accent section-label px-6 py-3 text-xs">
-                  View Fragrance
+                  Ver Fragancia
                 </span>
               </div>
             </a>
@@ -181,8 +187,8 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
 
       <!-- Empty state -->
       <div id="empty-state" class="hidden text-center py-24">
-        <p class="font-display text-3xl italic text-ivory/40 mb-3">No fragrances found</p>
-        <p class="text-sm text-muted">Try adjusting your filters</p>
+        <p class="font-display text-3xl italic text-ivory/40 mb-3">No se encontraron fragancias</p>
+        <p class="text-sm text-muted">Intenta ajustar los filtros</p>
       </div>
 
       <!-- Discover More -->
@@ -191,7 +197,7 @@ const notesTags = ['Jasmine', 'Neroli', 'Saffron', 'Vetiver', 'Oud', 'Rose', 'Ce
           href="#"
           class="inline-block border border-accent text-accent hover:bg-accent hover:text-noir px-12 py-4 section-label transition-all duration-300"
         >
-          Discover More
+          Descubrir Más
         </a>
       </div>
     </div>

@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="The Selection — AroMaya"
-  description="Review your fragrance selection and complete your order."
+  title="Tu Selección — AroMaya"
+  description="Revisa tu selección de fragancias y completa tu pedido."
 >
 
   <div class="pt-32 pb-24 px-6 md:px-10 max-w-7xl mx-auto">
 
     <!-- Header -->
     <div class="mb-14 reveal">
-      <p class="section-label mb-4">Your Curation</p>
-      <h1 class="font-display text-6xl md:text-7xl italic text-ivory">The Selection</h1>
+      <p class="section-label mb-4">Tu Curación</p>
+      <h1 class="font-display text-6xl md:text-7xl italic text-ivory">Tu Selección</h1>
     </div>
 
     <div class="flex flex-col lg:flex-row gap-12 items-start">
@@ -27,10 +27,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <!-- Empty state -->
         <div id="cart-empty" class="hidden py-20 text-center border border-subtle">
-          <p class="font-display text-3xl italic text-ivory/30 mb-3">Your selection is empty</p>
-          <p class="text-sm text-muted mb-8">Explore the collection to find your fragrance.</p>
+          <p class="font-display text-3xl italic text-ivory/30 mb-3">Tu selección está vacía</p>
+          <p class="text-sm text-muted mb-8">Explora la colección para encontrar tu fragancia.</p>
           <a href="/collections" class="border border-accent text-accent hover:bg-accent hover:text-noir px-8 py-3 section-label transition-all">
-            Explore Collection
+            Explorar Colección
           </a>
         </div>
 
@@ -38,11 +38,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="border-t border-subtle pt-10" id="form-section">
 
           <!-- Shipping Method -->
-          <h3 class="section-label mb-6">Delivery Method</h3>
+          <h3 class="section-label mb-6">Método de Entrega</h3>
           <div class="flex flex-col gap-4 mb-10">
             {[
-              { id: 'online', label: 'Online Order', desc: 'Delivered in 3–7 business days', price: 18 },
-              { id: 'pickup', label: 'Pickup Only', desc: 'Collect at our Paris atelier', price: 0 },
+              { id: 'online', label: 'Pedido Online', desc: 'Entrega en 3–7 días hábiles', price: 18 },
+              { id: 'pickup', label: 'Solo Retiro', desc: 'Retira en nuestro atelier de París', price: 0 },
             ].map(method => (
               <label class="flex items-start gap-4 border border-subtle hover:border-accent/40 p-5 cursor-pointer transition-colors group">
                 <input
@@ -55,7 +55,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="flex-1">
                   <div class="flex justify-between items-start">
                     <p class="text-sm font-medium text-ivory group-hover:text-accent transition-colors">{method.label}</p>
-                    <span class="text-sm text-accent">{method.price === 0 ? 'Free' : `$${method.price}`}</span>
+                    <span class="text-sm text-accent">{method.price === 0 ? 'Gratis' : `$${method.price}`}</span>
                   </div>
                   <p class="text-xs text-muted mt-1">{method.desc}</p>
                 </div>
@@ -64,68 +64,68 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
 
           <!-- Shipping Info -->
-          <h3 class="section-label mb-6">Shipping Artifacts</h3>
+          <h3 class="section-label mb-6">Datos de Envío</h3>
           <form id="order-form" class="flex flex-col gap-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div class="flex flex-col gap-2">
-                <label class="text-xs text-muted tracking-widest uppercase">First Name</label>
+                <label class="text-xs text-muted tracking-widest uppercase">Nombre</label>
                 <input type="text" name="firstName" required placeholder="Isabelle"
                   class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
               </div>
               <div class="flex flex-col gap-2">
-                <label class="text-xs text-muted tracking-widest uppercase">Last Name</label>
+                <label class="text-xs text-muted tracking-widest uppercase">Apellido</label>
                 <input type="text" name="lastName" required placeholder="Moreau"
                   class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
               </div>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="text-xs text-muted tracking-widest uppercase">Email Address</label>
+              <label class="text-xs text-muted tracking-widest uppercase">Correo Electrónico</label>
               <input type="email" name="email" required placeholder="isabelle@example.com"
                 class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
             </div>
             <div class="flex flex-col gap-2">
-              <label class="text-xs text-muted tracking-widest uppercase">Street Address</label>
-              <input type="text" name="address" required placeholder="12 Rue de la Paix, 75001 Paris"
+              <label class="text-xs text-muted tracking-widest uppercase">Dirección</label>
+              <input type="text" name="address" required placeholder="Av. Principal 123, Ciudad"
                 class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
             </div>
             <div class="grid grid-cols-2 gap-5">
               <div class="flex flex-col gap-2">
-                <label class="text-xs text-muted tracking-widest uppercase">City</label>
-                <input type="text" name="city" required placeholder="Paris"
+                <label class="text-xs text-muted tracking-widest uppercase">Ciudad</label>
+                <input type="text" name="city" required placeholder="Madrid"
                   class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
               </div>
               <div class="flex flex-col gap-2">
-                <label class="text-xs text-muted tracking-widest uppercase">Postal Code</label>
+                <label class="text-xs text-muted tracking-widest uppercase">Código Postal</label>
                 <input type="text" name="postal" required placeholder="75001"
                   class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
               </div>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="text-xs text-muted tracking-widest uppercase">Country</label>
-              <input type="text" name="country" required placeholder="France"
+              <label class="text-xs text-muted tracking-widest uppercase">País</label>
+              <input type="text" name="country" required placeholder="España"
                 class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
             </div>
 
             <!-- Payment (visual only) -->
             <div class="border-t border-subtle pt-8 mt-3">
-              <h3 class="section-label mb-6">Financial Exchange</h3>
+              <h3 class="section-label mb-6">Método de Pago</h3>
               <p class="text-xs text-muted mb-5">
-                This order does not process real payments. Your request will be confirmed via email.
+                Este pedido no procesa pagos reales. Tu solicitud será confirmada por correo electrónico.
               </p>
               <div class="flex flex-col gap-5">
                 <div class="flex flex-col gap-2">
-                  <label class="text-xs text-muted tracking-widest uppercase">Cardholder Name</label>
+                  <label class="text-xs text-muted tracking-widest uppercase">Nombre en la Tarjeta</label>
                   <input type="text" name="cardName" placeholder="Isabelle Moreau"
                     class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
                 </div>
                 <div class="flex flex-col gap-2">
-                  <label class="text-xs text-muted tracking-widest uppercase">Card Number</label>
+                  <label class="text-xs text-muted tracking-widest uppercase">Número de Tarjeta</label>
                   <input type="text" name="cardNumber" placeholder="•••• •••• •••• ••••" maxlength="19"
                     class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm font-mono focus:outline-none focus:border-accent transition-colors" />
                 </div>
                 <div class="grid grid-cols-2 gap-5">
                   <div class="flex flex-col gap-2">
-                    <label class="text-xs text-muted tracking-widest uppercase">Expiry</label>
+                    <label class="text-xs text-muted tracking-widest uppercase">Vencimiento</label>
                     <input type="text" name="expiry" placeholder="MM / YY" maxlength="7"
                       class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors" />
                   </div>
@@ -140,8 +140,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <!-- Notes -->
             <div class="flex flex-col gap-2">
-              <label class="text-xs text-muted tracking-widest uppercase">Order Notes (optional)</label>
-              <textarea name="notes" rows={3} placeholder="Gift wrapping requests, special instructions..."
+              <label class="text-xs text-muted tracking-widest uppercase">Notas del Pedido (opcional)</label>
+              <textarea name="notes" rows={3} placeholder="Embalaje de regalo, instrucciones especiales..."
                 class="bg-transparent border border-subtle text-ivory placeholder-muted px-4 py-3.5 text-sm focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
             </div>
 
@@ -152,7 +152,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <!-- ─── RIGHT: ORDER SUMMARY ────────────────────────────────── -->
       <div class="lg:w-96 flex-shrink-0 sticky top-28">
         <div class="bg-surface-alt border border-subtle p-8 flex flex-col gap-6">
-          <h3 class="section-label">Order Summary</h3>
+          <h3 class="section-label">Resumen de Pedido</h3>
 
           <!-- Line items summary -->
           <div id="summary-items" class="flex flex-col gap-3 border-b border-subtle pb-6">
@@ -166,11 +166,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <span id="summary-subtotal">$0.00</span>
             </div>
             <div class="flex justify-between text-muted">
-              <span>Shipping</span>
+              <span>Envío</span>
               <span id="summary-shipping">$18.00</span>
             </div>
             <div class="flex justify-between text-muted">
-              <span>Tax (8%)</span>
+              <span>Impuesto (8%)</span>
               <span id="summary-tax">$0.00</span>
             </div>
             <div class="flex justify-between items-baseline border-t border-subtle pt-4 mt-1">
@@ -184,10 +184,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             id="confirm-purchase"
             class="w-full bg-accent text-noir section-label py-5 hover:bg-accent-light transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            Confirm Purchase
+            Confirmar Pedido
           </button>
           <p class="text-xs text-muted text-center leading-relaxed">
-            By confirming, you submit a purchase request. Our atelier will contact you within 24 hours.
+            Al confirmar, envías una solicitud de compra. Nuestro atelier se pondrá en contacto contigo en 24 horas.
           </p>
         </div>
       </div>
@@ -205,15 +205,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </svg>
         </div>
         <div>
-          <p class="section-label text-accent mb-3">Order Received</p>
-          <h2 class="font-display text-5xl italic text-ivory mb-4">Thank You</h2>
+          <p class="section-label text-accent mb-3">Pedido Recibido</p>
+          <h2 class="font-display text-5xl italic text-ivory mb-4">Gracias</h2>
           <p class="text-ivory/60 leading-relaxed text-sm">
-            Your selection has been received. A member of our atelier will contact you within 24 hours
-            to confirm the details and arrange fulfilment.
+            Tu selección ha sido recibida. Un miembro de nuestro atelier se pondrá en contacto contigo
+            en 24 horas para confirmar los detalles y coordinar el despacho.
           </p>
         </div>
         <a href="/" class="border border-accent text-accent hover:bg-accent hover:text-noir px-10 py-4 section-label transition-all">
-          Return Home
+          Volver al Inicio
         </a>
       </div>
     </div>

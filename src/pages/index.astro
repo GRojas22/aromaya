@@ -7,32 +7,32 @@ const featured = getFeaturedProducts();
 
 const testimonials = [
   {
-    quote: "Encens Noir stopped me mid-sentence. I've never been so arrested by a scent in my life.",
+    quote: "Encens Noir me detuvo en medio de una frase. Nunca en mi vida un aroma me había atrapado de esa manera.",
     author: 'Isabelle M.',
-    location: 'Paris',
+    location: 'París',
   },
   {
-    quote: "Forêt Silencieuse is the only perfume I've worn that makes strangers turn around.",
+    quote: "Forêt Silencieuse es el único perfume que he usado que hace que los desconocidos se den vuelta a mirar.",
     author: 'James W.',
-    location: 'London',
+    location: 'Londres',
   },
   {
-    quote: 'The craftsmanship is extraordinary. Lumière Ambrée feels like a second skin.',
+    quote: 'La artesanía es extraordinaria. Lumière Ambrée se siente como una segunda piel.',
     author: 'Valentina C.',
-    location: 'Milan',
+    location: 'Milán',
   },
 ];
 
 const philosophyPillars = [
-  { label: 'Origin', text: 'Every ingredient is traced to source. No shortcuts, no synthetics unless irreplaceable.' },
-  { label: 'Craft',  text: 'Blended by hand in micro-batches. Time is the only instrument we cannot rush.' },
-  { label: 'Longevity', text: 'Our extraits are formulated to evolve — still present eight hours later, different and deeper.' },
+  { label: 'Origen', text: 'Cada ingrediente se rastrea hasta su fuente. Sin atajos, sin sintéticos salvo que sean irremplazables.' },
+  { label: 'Artesanía', text: 'Mezclado a mano en micro-lotes. El tiempo es el único instrumento que no podemos apresurar.' },
+  { label: 'Permanencia', text: 'Nuestros extraits están formulados para evolucionar — aún presentes ocho horas después, distintos y más profundos.' },
 ];
 ---
 
 <BaseLayout
-  title="AroMaya — Luxury Perfumery"
-  description="Handcrafted luxury fragrances. Each bottle is a manuscript written in smoke, petals, and time."
+  title="AroMaya — Perfumería de Lujo"
+  description="Fragancias de lujo elaboradas a mano. Cada frasco es un manuscrito escrito en humo, pétalos y tiempo."
 >
 
   <!-- ─── HERO ──────────────────────────────────────────────────────── -->
@@ -55,26 +55,26 @@ const philosophyPillars = [
       </h1>
       <span class="divider-gold mb-8 block animate-fade-in" style="animation-delay:0.8s"></span>
       <p class="font-body font-light text-lg md:text-xl text-ivory/60 max-w-lg mx-auto mb-14 animate-fade-in" style="animation-delay:1s">
-        Each fragrance is a manuscript — written in smoke, petals, and time.
+        Cada fragancia es un manuscrito — escrito en humo, pétalos y tiempo.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style="animation-delay:1.2s">
         <a
           href="/collections"
           class="inline-block border border-accent text-accent hover:bg-accent hover:text-noir px-12 py-4 section-label transition-all duration-300"
         >
-          Explore Collections
+          Explorar Colecciones
         </a>
         <a
           href="#about"
           class="inline-block border border-ivory/20 text-ivory/50 hover:border-ivory/50 hover:text-ivory/80 px-12 py-4 section-label transition-all duration-300"
         >
-          Our Philosophy
+          Nuestra Filosofía
         </a>
       </div>
     </div>
 
     <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in" style="animation-delay:1.8s">
-      <span class="section-label text-ivory/30">Scroll</span>
+      <span class="section-label text-ivory/30">Desplazar</span>
       <div class="w-px h-12 bg-accent/40 animate-pulse"></div>
     </div>
   </section>
@@ -83,11 +83,11 @@ const philosophyPillars = [
   <section class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16 reveal">
       <div>
-        <p class="section-label mb-3">Featured</p>
-        <h2 class="font-display text-5xl md:text-6xl italic text-ivory">Signature Fragrances</h2>
+        <p class="section-label mb-3">Destacadas</p>
+        <h2 class="font-display text-5xl md:text-6xl italic text-ivory">Fragancias Emblema</h2>
       </div>
       <a href="/collections" class="section-label text-accent hover:text-ivory link-underline transition-colors self-start md:self-auto">
-        View All Collections →
+        Ver Todas las Colecciones →
       </a>
     </div>
 
@@ -111,7 +111,7 @@ const philosophyPillars = [
   <!-- ─── MARQUEE BAND ─────────────────────────────────────────────── -->
   <div class="border-y border-subtle py-5 overflow-hidden bg-surface">
     <div class="marquee-track flex gap-16 whitespace-nowrap" aria-hidden="true">
-      {Array(8).fill(['Extrait de Parfum', 'Rare Ingredients', 'Handcrafted', 'Small Batch', 'Luxury Niche', 'Since 2020']).flat().map(item => (
+      {Array(8).fill(['Extrait de Parfum', 'Ingredientes Raros', 'Artesanal', 'Pequeños Lotes', 'Nicho de Lujo', 'Desde 2020']).flat().map(item => (
         <span class="section-label text-muted flex-shrink-0">
           {item} <span class="text-accent mx-4">✦</span>
         </span>
@@ -131,23 +131,23 @@ const philosophyPillars = [
           />
           <div class="absolute bottom-8 right-8 bg-noir/90 border border-subtle p-6">
             <p class="font-display text-4xl italic text-accent">20+</p>
-            <p class="section-label text-muted mt-1">Rare Ingredients</p>
+            <p class="section-label text-muted mt-1">Ingredientes Raros</p>
           </div>
         </div>
       </div>
 
       <div class="order-1 lg:order-2 flex flex-col gap-10">
         <div class="reveal">
-          <p class="section-label mb-4">Our Philosophy</p>
+          <p class="section-label mb-4">Nuestra Filosofía</p>
           <h2 class="font-display text-5xl md:text-6xl italic text-ivory leading-tight">
-            Fragrance as<br />
-            <em class="text-accent">a form of art</em>
+            La fragancia como<br />
+            <em class="text-accent">una forma de arte</em>
           </h2>
         </div>
         <p class="text-ivory/55 leading-relaxed reveal">
-          We believe a perfume is not merely worn — it is inhabited. Each AroMaya creation begins
-          as a question about memory, place, or feeling, then evolves over months of obsessive
-          refinement until the answer is finally coherent.
+          Creemos que un perfume no se lleva simplemente — se habita. Cada creación AroMaya nace
+          como una pregunta sobre la memoria, el lugar o el sentimiento, y evoluciona durante meses
+          de refinamiento obsesivo hasta que la respuesta finalmente cobra coherencia.
         </p>
         <div class="flex flex-col gap-8">
           {philosophyPillars.map((pillar, i) => (
@@ -165,15 +165,15 @@ const philosophyPillars = [
   <section class="py-24 bg-surface">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <div class="text-center mb-16 reveal">
-        <p class="section-label mb-4">Navigate by Feeling</p>
-        <h2 class="font-display text-5xl italic text-ivory">Olfactory Families</h2>
+        <p class="section-label mb-4">Navega por Sensación</p>
+        <h2 class="font-display text-5xl italic text-ivory">Familias Olfativas</h2>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
         {[
-          { family: 'woody',    label: 'Woody',    desc: 'Cedarwood · Oud\nSandalwood', img: 'https://images.unsplash.com/photo-1611171722148-4e1a15b15b85?w=600&q=80' },
-          { family: 'floral',   label: 'Floral',   desc: 'Rose · Jasmine\nIris', img: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600&q=80' },
-          { family: 'citrus',   label: 'Citrus',   desc: 'Bergamot · Neroli\nMandarin', img: 'https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=600&q=80' },
-          { family: 'oriental', label: 'Oriental', desc: 'Amber · Incense\nSpices', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80' },
+          { family: 'woody',    label: 'Amaderado', desc: 'Cedro · Oud\nSándalo', img: 'https://images.unsplash.com/photo-1611171722148-4e1a15b15b85?w=600&q=80' },
+          { family: 'floral',   label: 'Floral',   desc: 'Rosa · Jazmín\nIris', img: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600&q=80' },
+          { family: 'citrus',   label: 'Cítrico',  desc: 'Bergamota · Neroli\nMandarina', img: 'https://images.unsplash.com/photo-1557170334-a9632e77c6e4?w=600&q=80' },
+          { family: 'oriental', label: 'Oriental', desc: 'Ámbar · Incienso\nEspecias', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80' },
         ].map((fam, i) => (
           <a
             href={`/collections?family=${fam.family}`}
@@ -195,8 +195,8 @@ const philosophyPillars = [
   <!-- ─── TESTIMONIALS ─────────────────────────────────────────────── -->
   <section class="py-28 px-6 md:px-10 max-w-7xl mx-auto">
     <div class="text-center mb-16 reveal">
-      <p class="section-label mb-4">Worn & Remembered</p>
-      <h2 class="font-display text-5xl italic text-ivory">Reflections</h2>
+      <p class="section-label mb-4">Usado y Recordado</p>
+      <h2 class="font-display text-5xl italic text-ivory">Reseñas</h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -218,29 +218,29 @@ const philosophyPillars = [
   <!-- ─── NEWSLETTER ───────────────────────────────────────────────── -->
   <section id="contact" class="py-24 bg-surface border-t border-subtle">
     <div class="max-w-2xl mx-auto px-6 text-center reveal">
-      <p class="section-label mb-4">Stay Connected</p>
-      <h2 class="font-display text-5xl italic text-ivory mb-6">Receive the Intimate</h2>
+      <p class="section-label mb-4">Mantente Conectado</p>
+      <h2 class="font-display text-5xl italic text-ivory mb-6">Recibe lo Íntimo</h2>
       <p class="text-ivory/45 mb-10 leading-relaxed">
-        Early access to new releases, the story behind each fragrance,<br />
-        and invitations to private events.
+        Acceso anticipado a nuevos lanzamientos, la historia detrás de cada fragancia<br />
+        e invitaciones a eventos privados.
       </p>
       <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
         <input
           type="email"
           name="email"
           required
-          placeholder="your@email.com"
+          placeholder="tu@email.com"
           class="flex-1 bg-transparent border border-subtle text-ivory placeholder-muted px-5 py-4 text-sm focus:outline-none focus:border-accent transition-colors"
         />
         <button
           type="submit"
           class="border border-accent text-accent hover:bg-accent hover:text-noir px-8 py-4 section-label transition-all duration-300 whitespace-nowrap"
         >
-          Subscribe
+          Suscribirse
         </button>
       </form>
       <p id="newsletter-success" class="text-accent section-label mt-6 hidden">
-        Thank you — you will hear from us soon.
+        Gracias — pronto tendrás noticias nuestras.
       </p>
     </div>
   </section>

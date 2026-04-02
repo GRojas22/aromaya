@@ -20,9 +20,9 @@ const concentrationLabels = {
 };
 
 const mockReviews = [
-  { author: 'Isabelle M.', location: 'Paris', rating: 5, text: 'Unlike anything I have ever worn. The sillage is extraordinary — people ask about it for hours.' },
-  { author: 'James W.',    location: 'London', rating: 5, text: 'I bought the 30ml as a trial. Within three days I ordered the 100ml. There was no other option.' },
-  { author: 'Sofia R.',   location: 'Barcelona', rating: 4, text: 'The longevity is remarkable. Still present the next morning, softer and even more beautiful.' },
+  { author: 'Isabelle M.', location: 'París',     rating: 5, text: 'Diferente a cualquier cosa que haya usado jamás. La estela es extraordinaria — la gente pregunta por ella durante horas.' },
+  { author: 'James W.',    location: 'Londres',   rating: 5, text: 'Compré los 30ml como prueba. A los tres días pedí los 100ml. No había otra opción posible.' },
+  { author: 'Sofia R.',   location: 'Barcelona',  rating: 4, text: 'La permanencia es notable. Aún presente a la mañana siguiente, más suave y aún más hermosa.' },
 ];
 
 const collectionLabel = {
@@ -93,7 +93,7 @@ const collectionLabel = {
 
           <!-- Size selector -->
           <div>
-            <p class="section-label text-muted mb-3">Select Size</p>
+            <p class="section-label text-muted mb-3">Seleccionar Tamaño</p>
             <div class="flex gap-3" id="size-selector">
               {product.sizes.map((size, i) => (
                 <button
@@ -109,7 +109,7 @@ const collectionLabel = {
           <!-- Price + CTA -->
           <div class="flex items-center gap-6 pt-2">
             <div>
-              <p class="text-xs text-muted mb-1">Price</p>
+              <p class="text-xs text-muted mb-1">Precio</p>
               <p class="font-display text-4xl text-ivory">${product.price}.00</p>
             </div>
           </div>
@@ -119,11 +119,11 @@ const collectionLabel = {
               id="add-to-cart"
               class="flex-1 bg-accent text-noir section-label py-5 hover:bg-accent-light transition-colors duration-300"
             >
-              Add to Cart
+              Agregar al Carrito
             </button>
             <button
               class="border border-subtle text-muted hover:border-ivory/40 hover:text-ivory w-14 h-14 flex items-center justify-center transition-all duration-200"
-              aria-label="Add to wishlist"
+              aria-label="Agregar a favoritos"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
@@ -134,9 +134,9 @@ const collectionLabel = {
           <!-- Attributes -->
           <div class="border-t border-subtle pt-6 flex flex-wrap gap-6">
             {[
-              { label: 'Volume', value: `${product.sizes[0]}ml – ${product.sizes[product.sizes.length-1]}ml` },
-              { label: 'Sillage', value: 'Moderate to Strong' },
-              { label: 'Longevity', value: '8–12 hours' },
+              { label: 'Volumen', value: `${product.sizes[0]}ml – ${product.sizes[product.sizes.length-1]}ml` },
+              { label: 'Estela', value: 'Moderada a Intensa' },
+              { label: 'Permanencia', value: '8–12 horas' },
             ].map(attr => (
               <div>
                 <p class="text-xs text-muted tracking-widest uppercase mb-1">{attr.label}</p>
@@ -152,8 +152,8 @@ const collectionLabel = {
   <!-- ─── OLFACTORY PYRAMID ─────────────────────────────────────────── -->
   <section class="py-24 bg-surface border-y border-subtle">
     <div class="max-w-5xl mx-auto px-6 md:px-10 text-center">
-      <p class="section-label mb-4 reveal">Composition</p>
-      <h2 class="font-display text-5xl italic text-ivory mb-16 reveal">The Olfactory Pyramid</h2>
+      <p class="section-label mb-4 reveal">Composición</p>
+      <h2 class="font-display text-5xl italic text-ivory mb-16 reveal">La Pirámide Olfativa</h2>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-0 relative">
         <!-- Connecting line (desktop) -->
@@ -167,8 +167,8 @@ const collectionLabel = {
             </svg>
           </div>
           <div>
-            <p class="section-label text-accent mb-3">Top Notes</p>
-            <p class="text-xs text-muted mb-4">First 15–30 minutes</p>
+            <p class="section-label text-accent mb-3">Notas de Salida</p>
+            <p class="text-xs text-muted mb-4">Primeros 15–30 minutos</p>
             <ul class="flex flex-col gap-2">
               {product.topNotes.map(note => (
                 <li class="font-display text-lg italic text-ivory">{note}</li>
@@ -185,8 +185,8 @@ const collectionLabel = {
             </svg>
           </div>
           <div>
-            <p class="section-label text-accent mb-3">Heart Notes</p>
-            <p class="text-xs text-muted mb-4">30 minutes – 4 hours</p>
+            <p class="section-label text-accent mb-3">Notas de Corazón</p>
+            <p class="text-xs text-muted mb-4">30 minutos – 4 horas</p>
             <ul class="flex flex-col gap-2">
               {product.heartNotes.map(note => (
                 <li class="font-display text-lg italic text-ivory">{note}</li>
@@ -203,8 +203,8 @@ const collectionLabel = {
             </svg>
           </div>
           <div>
-            <p class="section-label text-accent mb-3">Base Notes</p>
-            <p class="text-xs text-muted mb-4">4+ hours</p>
+            <p class="section-label text-accent mb-3">Notas de Fondo</p>
+            <p class="text-xs text-muted mb-4">4+ horas</p>
             <ul class="flex flex-col gap-2">
               {product.baseNotes.map(note => (
                 <li class="font-display text-lg italic text-ivory">{note}</li>
@@ -228,9 +228,9 @@ const collectionLabel = {
       </div>
       <div class="flex flex-col gap-8 reveal" style="animation-delay:0.15s">
         <div>
-          <p class="section-label text-accent mb-4">The Narrative</p>
+          <p class="section-label text-accent mb-4">La Narrativa</p>
           <h2 class="font-display text-5xl italic text-ivory leading-tight">
-            The Story of<br />
+            La Historia de<br />
             <em>{product.name}</em>
           </h2>
         </div>
@@ -239,17 +239,17 @@ const collectionLabel = {
           {product.story}
         </p>
         <p class="text-ivory/50 leading-relaxed text-sm">
-          Our perfumer spent eighteen months returning to the same raw ingredients,
-          always finding a new angle, a new tension. The final formula was discovered
-          not by adding, but by removing — until only the essential remained.
+          Nuestro perfumista pasó dieciocho meses regresando a los mismos ingredientes en bruto,
+          encontrando siempre un nuevo ángulo, una nueva tensión. La fórmula final se descubrió
+          no añadiendo, sino eliminando — hasta que solo quedó lo esencial.
         </p>
         <div class="flex gap-8 pt-4 border-t border-subtle">
           <div>
-            <p class="text-xs text-muted tracking-widest uppercase mb-1">Collection</p>
+            <p class="text-xs text-muted tracking-widest uppercase mb-1">Colección</p>
             <p class="font-display text-lg italic text-ivory">{collectionLabel}</p>
           </div>
           <div>
-            <p class="text-xs text-muted tracking-widest uppercase mb-1">Concentration</p>
+            <p class="text-xs text-muted tracking-widest uppercase mb-1">Concentración</p>
             <p class="font-display text-lg italic text-ivory">{concentrationLabels[product.concentration]}</p>
           </div>
         </div>
@@ -262,8 +262,8 @@ const collectionLabel = {
     <div class="max-w-5xl mx-auto px-6 md:px-10">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 reveal">
         <div>
-          <p class="section-label mb-3">Client Experience</p>
-          <h2 class="font-display text-5xl italic text-ivory">Reflections</h2>
+          <p class="section-label mb-3">Experiencia del Cliente</p>
+          <h2 class="font-display text-5xl italic text-ivory">Reseñas</h2>
         </div>
         <div class="flex items-center gap-3">
           <div class="flex gap-0.5">
@@ -273,7 +273,7 @@ const collectionLabel = {
               </svg>
             ))}
           </div>
-          <p class="text-sm text-muted">4.9 · {mockReviews.length} reviews</p>
+          <p class="text-sm text-muted">4.9 · {mockReviews.length} reseñas</p>
         </div>
       </div>
 
@@ -351,10 +351,10 @@ const collectionLabel = {
 
     const btn = document.getElementById('add-to-cart');
     if (btn) {
-      btn.textContent = 'Added to Selection ✓';
+      btn.textContent = 'Agregado a tu Selección ✓';
       btn.classList.replace('bg-accent', 'bg-accent/60');
       setTimeout(() => {
-        btn.textContent = 'Add to Cart';
+        btn.textContent = 'Agregar al Carrito';
         btn.classList.replace('bg-accent/60', 'bg-accent');
       }, 2000);
     }
