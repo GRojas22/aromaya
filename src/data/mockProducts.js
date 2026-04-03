@@ -74,9 +74,9 @@ export const mockProducts = [
     sizes: [30, 50, 100],
     concentration: 'edp',
     olfactoryFamily: 'citrus',
-    image: 'https://images.unsplash.com/photo-1616627577385-b0de7f2e25c6?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
     images: [
-      'https://images.unsplash.com/photo-1616627577385-b0de7f2e25c6?w=1200&q=80',
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80',
     ],
     topNotes: ['Sea Salt', 'Lemon', 'Neroli'],
     heartNotes: ['Ambrette', 'White Musk', 'Driftwood'],
