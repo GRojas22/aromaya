@@ -334,13 +334,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     });
   });
 
-  // ─── Confirm purchase ───────────────────────────────────────────
+  // ─── Confirm purchase → WhatsApp ───────────────────────────────
   document.getElementById('confirm-purchase')?.addEventListener('click', () => {
     const form = document.getElementById('order-form') as HTMLFormElement;
     if (!form) return;
 
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    if (getCart().length === 0) return;
+    const cart = getCart();
+    if (cart.length === 0) return;
+
+    const data     = new FormData(form);
+    const nombre   = `${data.get('firstName') ?? ''} ${data.get('lastName') ?? ''}`.trim();
+    const email    = (data.get('email') as string) ?? '';
+    const direccion = [data.get('address'), data.get('city'), data.get('postal'), data.get('country')]
+                       .filter(Boolean).join(', ');
+    const notas    = (data.get('notes') as string)?.trim();
+
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const tax      = subtotal * 0.08;
+    const total    = subtotal + shippingCost + tax;
+
+    const lineas   = cart.map(i =>
+      `- ${i.name} (${i.size}ml) x${i.qty} — $${(i.price * i.qty).toFixed(2)}`
+    ).join('\n');
+
+    const msg = [
+      '🛒 *Nuevo Pedido - Aromaya Perfumes*',
+      '',
+      `*Cliente:* ${nombre}`,
+      `*Email:* ${email}`,
+      `*Dirección:* ${direccion}`,
+      ...(notas ? [`*Notas:* ${notas}`] : []),
+      '',
+      '*Productos:*',
+      lineas,
+      '',
+      `*Subtotal:* $${subtotal.toFixed(2)}`,
+      `*Envío:* ${shippingCost === 0 ? 'Gratis' : `$${shippingCost.toFixed(2)}`}`,
+      `*Impuesto (8%):* $${tax.toFixed(2)}`,
+      `*Total:* $${total.toFixed(2)}`,
+      '',
+      'Gracias por su compra. ✨',
+    ].join('\n');
+
+    const url = `https://wa.me/50499830079?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
 
     // Clear cart & show success
     localStorage.removeItem('aromaya-cart');
